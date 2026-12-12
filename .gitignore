@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+*.log
+.env
+.env.*
+
+# Written and removed by tests/browser/run.js. It lives inside the project
+# rather than in the system temp directory because the harness imports jszip
+# by bare specifier, and module resolution finds node_modules by walking up
+# from the importing file.
+.tmp-harness

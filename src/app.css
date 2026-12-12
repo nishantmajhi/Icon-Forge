@@ -1,0 +1,206 @@
+/*
+ * Icon Forge — design tokens and base.
+ *
+ * The palette is the two colours of the Svelte mark and nothing else:
+ * #ff3e00 and #ffffff. Every other value here is one of those two mixed with
+ * the other, or the orange taken down towards black for text that has to be
+ * readable (pure orange on white is 3.4:1, which fails body copy).
+ */
+
+:root {
+  --orange: #ff3e00;
+  --white: #ffffff;
+
+  --font-display: 'Bricolage Grotesque Variable', 'Segoe UI Variable Display', system-ui, sans-serif;
+  --font-sans: 'Segoe UI Variable Text', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+
+  /* light */
+  --bg: #ffffff;
+  --bg-soft: #fff8f5;
+  --bg-sunk: #fff1eb;
+  --ink: #210a02;
+  --ink-2: rgba(33, 10, 2, 0.68);
+  --ink-3: rgba(33, 10, 2, 0.46);
+  --ink-4: rgba(33, 10, 2, 0.14);
+  --hair: rgba(33, 10, 2, 0.09);
+  --line: rgba(255, 62, 0, 0.16);
+  --line-strong: rgba(255, 62, 0, 0.42);
+  --grid: rgba(255, 62, 0, 0.055);
+  --accent: #ff3e00;
+  --accent-text: #d13300;
+  --accent-soft: rgba(255, 62, 0, 0.08);
+  --accent-softer: rgba(255, 62, 0, 0.04);
+  --on-accent: #ffffff;
+  --invert-bg: #210a02;
+  --invert-ink: #ffffff;
+  --invert-ink-2: rgba(255, 255, 255, 0.62);
+  --checker-a: #ffffff;
+  --checker-b: #ffede5;
+  --shadow-sm: 0 1px 2px rgba(33, 10, 2, 0.06);
+  --shadow-md: 0 1px 2px rgba(33, 10, 2, 0.05), 0 10px 30px -12px rgba(255, 62, 0, 0.28);
+  --shadow-lg: 0 2px 6px rgba(33, 10, 2, 0.08), 0 24px 60px -20px rgba(255, 62, 0, 0.45);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #120502;
+    --bg-soft: #1a0803;
+    --bg-sunk: #0b0301;
+    --ink: #ffffff;
+    --ink-2: rgba(255, 255, 255, 0.7);
+    --ink-3: rgba(255, 255, 255, 0.46);
+    --ink-4: rgba(255, 255, 255, 0.12);
+    --hair: rgba(255, 255, 255, 0.09);
+  --line: rgba(255, 62, 0, 0.2);
+    --line-strong: rgba(255, 62, 0, 0.55);
+    --grid: rgba(255, 62, 0, 0.06);
+    --accent-text: #ff6b3d;
+    --accent-soft: rgba(255, 62, 0, 0.13);
+    --accent-softer: rgba(255, 62, 0, 0.06);
+    --invert-bg: #ffffff;
+    --invert-ink: #210a02;
+    --invert-ink-2: rgba(33, 10, 2, 0.6);
+    --checker-a: #1a0803;
+    --checker-b: #2a0e05;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -14px rgba(255, 62, 0, 0.3);
+    --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.5), 0 24px 60px -20px rgba(255, 62, 0, 0.4);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --hair: rgba(255, 255, 255, 0.09);
+  --bg: #120502;
+  --bg-soft: #1a0803;
+  --bg-sunk: #0b0301;
+  --ink: #ffffff;
+  --ink-2: rgba(255, 255, 255, 0.7);
+  --ink-3: rgba(255, 255, 255, 0.46);
+  --ink-4: rgba(255, 255, 255, 0.12);
+  --line: rgba(255, 62, 0, 0.2);
+  --line-strong: rgba(255, 62, 0, 0.55);
+  --grid: rgba(255, 62, 0, 0.06);
+  --accent-text: #ff6b3d;
+  --accent-soft: rgba(255, 62, 0, 0.13);
+  --accent-softer: rgba(255, 62, 0, 0.06);
+  --invert-bg: #ffffff;
+  --invert-ink: #210a02;
+  --invert-ink-2: rgba(33, 10, 2, 0.6);
+  --checker-a: #1a0803;
+  --checker-b: #2a0e05;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -14px rgba(255, 62, 0, 0.3);
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.5), 0 24px 60px -20px rgba(255, 62, 0, 0.4);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+kbd {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 3px 5px;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+  opacity: 0.7;
+}
+
+.checker {
+  background-color: var(--checker-a);
+  background-image:
+    linear-gradient(45deg, var(--checker-b) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--checker-b) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--checker-b) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--checker-b) 75%);
+  background-size: 14px 14px;
+  background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

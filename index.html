@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="mask-icon" href="/favicon.svg" color="#ff3e00" />
+    <meta name="theme-color" content="#ff3e00" />
+    <meta name="description" content="Drop in one PNG, get every icon size a platform needs. Runs entirely in your browser." />
+    <title>Icon Forge: one image, every icon</title>
+    <link rel="canonical" href="https://nishantmajhi.github.io/Icon-Forge/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Icon Forge" />
+    <meta property="og:title" content="Icon Forge: one image, every icon" />
+    <meta property="og:description" content="Drop in one PNG, get every icon size a platform needs. Runs entirely in your browser." />
+    <meta property="og:url" content="https://nishantmajhi.github.io/Icon-Forge/" />
+    <meta property="og:image" content="https://nishantmajhi.github.io/Icon-Forge/og-image.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="The Icon Forge logo: three white squares of rising size on orange" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Icon Forge: one image, every icon" />
+    <meta name="twitter:description" content="Drop in one PNG, get every icon size a platform needs. Runs entirely in your browser." />
+    <meta name="twitter:image" content="https://nishantmajhi.github.io/Icon-Forge/og-image.png" />
+    <script>
+      // Apply the saved theme before first paint so there is no flash.
+      try {
+        var t = localStorage.getItem('icon-forge-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
